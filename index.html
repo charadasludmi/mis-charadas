@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Charadas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+            overflow: hidden;
+        }
+
+        #inicio, #categorias, #juego, #fin {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #categorias {
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 7vw, 60px);
+            margin: 10px;
+        }
+
+        #categorias h2 {
+            font-size: clamp(25px, 5vw, 40px);
+        }
+
+        #listaCategorias {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+        }
+
+        button {
+            font-size: clamp(18px, 3vw, 28px);
+            padding: 12px 25px;
+            margin: 8px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .categoria {
+            min-width: 180px;
+        }
+
+        #juego {
+            padding: 15px;
+        }
+
+        #palabra {
+            font-size: clamp(45px, 10vw, 100px);
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        #tiempo {
+            font-size: clamp(25px, 5vw, 45px);
+        }
+
+        #puntaje {
+            font-size: clamp(20px, 4vw, 35px);
+        }
+
+        #nombreCategoria {
+            font-size: clamp(18px, 3vw, 28px);
+            margin-bottom: 5px;
+        }
+
+        #botones {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        #fin p {
+            font-size: clamp(25px, 5vw, 40px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- INICIO -->
+
+    <div id="inicio">
+
+        <h1>🎮 MIS CHARADAS</h1>
+
+        <p>¡Preparados para jugar!</p>
+
+        <button onclick="mostrarCategorias()">
+            COMENZAR
+        </button>
+
+    </div>
+
+
+    <!-- CATEGORÍAS -->
+
+    <div id="categorias" style="display: none;">
+
+        <h1>📁 CATEGORÍAS</h1>
+
+        <h2>Elegí con cuál querés jugar</h2>
+
+        <div id="listaCategorias">
+
+            <button class="categoria"
+                onclick="elegirCategoria('cartoon')">
+                CARTOON NETWORK
+            </button>
+
+            <button class="categoria"
+                onclick="elegirCategoria('pixar')">
+                PIXAR
+            </button>
+
+            <button class="categoria"
+                onclick="elegirCategoria('simpson')">
+                LOS SIMPSON
+            </button>
+
+            <button class="categoria"
+                onclick="elegirCategoria('marvel')">
+                MARVEL
+            </button>
+
+            <button class="categoria"
+                onclick="elegirCategoria('dreamworks')">
+                DREAMWORKS
+            </button>
+
+            <button class="categoria"
+                onclick="elegirCategoria('disney')">
+                DISNEY
+            </button>
+
+            <button class="categoria"
+                onclick="elegirCategoria('infantiles')">
+                PELÍCULAS INFANTILES
+            </button>
+
+            <button class="categoria"
+                onclick="elegirCategoria('peliculas')">
+                PELÍCULAS
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JUEGO -->
+
+    <div id="juego" style="display: none;">
+
+        <div id="nombreCategoria"></div>
+
+        <div id="tiempo">⏱️ 60</div>
+
+        <div id="puntaje">Puntos: 0</div>
+
+        <div id="palabra"></div>
+
+        <div id="botones">
+
+            <button onclick="acertar()">
+                ✅ ¡ACERTÉ!
+            </button>
+
+            <button onclick="pasar()">
+                ➡️ PASAR
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINAL -->
+
+    <div id="fin" style="display: none;">
+
+        <h1>🏆 ¡TIEMPO!</h1>
+
+        <p id="puntajeFinal"></p>
+
+        <button onclick="volverAEmpezar()">
+            VOLVER AL MENÚ
+        </button>
+
+    </div>
+
+
+    <script>
+
+        /* =========================
+           CARTOON NETWORK
+        ========================= */
+
+        let cartoon = [
+            "Ben 10",
+            "Gwen Tennyson",
+            "Max Tennyson",
+            "Cuatro brazos",
+            "XLR8",
+            "Material gris",
+            "Diamante",
+            "Bestia",
+            "Billy",
+            "Mandy",
+            "Puro hueso",
+            "Johnny Bravo",
+            "Finn",
+            "Jake",
+            "Rey helado",
+            "BMO",
+            "Princesa grumosa",
+            "Gunter",
+            "Gumball",
+            "Darwin",
+            "Anais",
+            "Penny",
+            "Banana Joe",
+            "Carmen",
+            "Tobias",
+            "Mordecai",
+            "Rigby",
+            "Benson",
+            "Papaleta",
+            "Fantasmano",
+            "Burbuja",
+            "Bombón",
+            "Bellota",
+            "Profesor Utonio",
+            "Mojo Mojo",
+            "Steven Universo",
+            "Perla",
+            "Amatista",
+            "Garnet",
+            "Tío Grandes",
+            "Pizza Steve",
+            "Pardo",
+            "Panda",
+            "Polar",
+            "Chloe",
+            "Clarence",
+            "Jeff",
+            "Sumo"
+        ];
+
+
+        /* =========================
+           PIXAR
+        ========================= */
+
+        let pixar = [
+            "Woody",
+            "Buzz Lightyear",
+            "Jessie",
+            "Tiro al blanco",
+            "Señor Cara de Papa",
+            "Señora Cara de Papa",
+            "Rex",
+            "Hamm",
+            "Slinky",
+            "Lotso",
+            "Ken",
+            "Barriendo",
+            "Forky",
+            "Sully",
+            "Mike Wazowski",
+            "Boo",
+            "Randall",
+            "Nemo",
+            "Dory",
+            "Marlin",
+            "Nigel",
+            "Crush",
+            "Bruce",
+            "Darla",
+            "Rayo McQueen",
+            "Mate",
+            "Sally",
+            "Doc Hudson",
+            "Luigi",
+            "Guido",
+            "Mr. Increíble",
+            "Elasticidad",
+            "Violeta",
+            "Dash",
+            "Jack-Jack",
+            "Frozone",
+            "Edna Moda",
+            "Remy",
+            "Linguini",
+            "Colesterol",
+            "Chef Skinner",
+            "Anton Ego",
+            "Wall-E",
+            "Eva",
+            "Carl Fredricksen",
+            "Russell",
+            "Dug",
+            "Kevin",
+            "Alegría",
+            "Tristeza",
+            "Furia",
+            "Desagrado",
+            "Riley",
+            "Bing Bong",
+            "Arlo",
+            "Spot",
+            "Miguel Rivera",
+            "Héctor Rivera",
+            "Mamá Imelda",
+            "Mamá Coco",
+            "Ernesto de la Cruz",
+            "Dante",
+            "Luca",
+            "Alberto",
+            "Giulia",
+            "Massimo",
+            "22"
+        ];
+
+
+        /* =========================
+           LOS SIMPSON
+        ========================= */
+
+        let simpson = [
+            "Homero",
+            "Marge",
+            "Bart",
+            "Lisa",
+            "Hugo",
+            "Maggie",
+            "Abraham Simpson",
+            "Patty Bouvier",
+            "Selma Bouvier",
+            "Ned Flanders",
+            "Maude Flanders",
+            "Todd Flanders",
+            "Rod Flanders",
+            "Nelson",
+            "Ralph",
+            "Director Skinner",
+            "Edna Krabappel",
+            "Superintendente Chalmers",
+            "Apu",
+            "Manjula",
+            "Moe",
+            "Barney",
+            "Lenny",
+            "Carl",
+            "Dr. Hibbert",
+            "Jefe Gorgory",
+            "Snake",
+            "El Gordo Tony",
+            "El Hombre Abeja",
+            "Krusty",
+            "Bob Patiño",
+            "Montgomery Burns",
+            "Waylon Smithers",
+            "Disco Stu",
+            "Duffman",
+            "Luann Van Houten",
+            "Kirk Van Houten",
+            "Don Barredora",
+            "Encías Sangrantes Murphy",
+            "Bola de Nieve",
+            "Ayudante de Santa",
+            "Mona Simpson",
+            "Troy McClure",
+            "Cletus"
+        ];
+
+
+        /* =========================
+           MARVEL
+        ========================= */
+
+        let marvel = [
+            "Spider-Man",
+            "Iron Man",
+            "Capitán América",
+            "Thor",
+            "Hulk",
+            "Black Widow",
+            "Hawkeye",
+            "Doctor Strange",
+            "Black Panther",
+            "Ant-Man",
+            "Wasp",
+            "Capitana Marvel",
+            "Bruja Escarlata",
+            "Vision",
+            "Falcon",
+            "Star-Lord",
+            "Gamora",
+            "Drax",
+            "Rocket",
+            "Groot",
+            "Mantis",
+            "Nebula",
+            "Loki",
+            "Thanos",
+            "Nick Fury",
+            "Moon Knight",
+            "Daredevil",
+            "Elektra",
+            "Punisher",
+            "América Chávez",
+            "Shang-Chi",
+            "Wolverine",
+            "Deadpool",
+            "Profesor X",
+            "Magneto",
+            "Duende Verde",
+            "Doctor Octopus",
+            "Venom",
+            "Carnage",
+            "Electro",
+            "Mysterio",
+            "Gambito",
+            "Coloso",
+            "Ultron",
+            "Hombre de Arena",
+            "Lagarto",
+            "Hela",
+            "Mística",
+            "Cíclope",
+            "She-Hulk"
+        ];
+
+
+        /* =========================
+           DREAMWORKS
+        ========================= */
+
+        let dreamworks = [
+            "Shrek",
+            "Burro",
+            "Fiona",
+            "Gato con botas",
+            "Dragona",
+            "Pinocho",
+            "Jengibre",
+            "Lobo feroz",
+            "Los 3 cerditos",
+            "Espejo mágico",
+            "Hada madrina",
+            "Lord Farquaad",
+            "Príncipe Encantador",
+            "Arturo",
+            "Rumpelstiltskin",
+            "Po",
+            "Maestro Shifu",
+            "Tigresa",
+            "Mono",
+            "Grulla",
+            "Mantis",
+            "Víbora",
+            "Tai Lung",
+            "Oogway",
+            "Alex el león",
+            "Marty",
+            "Gloria",
+            "Melman",
+            "Rey Julien",
+            "Maurice",
+            "Mort",
+            "Skipper",
+            "Kowalski",
+            "Rico",
+            "Cabo",
+            "Moto Moto",
+            "Megamente",
+            "Roxanne Ritchi",
+            "Metro Man",
+            "Titán",
+            "Doris la hermanastra fea",
+            "Kitty Patitas Suaves",
+            "Perrito",
+            "Humpty Dumpty",
+            "La Muerte (Lobo)",
+            "Ricitos de Oro",
+            "Jack Horner",
+            "Papá Oso",
+            "Mamá Osa",
+            "Bebé Oso"
+        ];
+
+
+        /* =========================
+           DISNEY
+        ========================= */
+
+        let disney = [
+            "Mickey Mouse",
+            "Minnie Mouse",
+            "Donald",
+            "Daisy",
+            "Goofy",
+            "Pluto",
+            "Blancanieves",
+            "Cenicienta",
+            "Aurora",
+            "Ariel",
+            "Bella",
+            "Bestia",
+            "Jazmín",
+            "Aladdin",
+            "Genio de la lámpara",
+            "Jafar",
+            "Abu",
+            "Pocahontas",
+            "Mulan",
+            "Mushu",
+            "Tiana",
+            "Rapunzel",
+            "Flynn Rider",
+            "Mérida",
+            "Moana",
+            "Maui",
+            "Elsa",
+            "Anna",
+            "Olaf",
+            "Kristoff",
+            "Sven",
+            "Mirabel",
+            "Isabela",
+            "Luisa",
+            "Bruno",
+            "Dolores",
+            "Camilo",
+            "Simba",
+            "Nala",
+            "Mufasa",
+            "Scar",
+            "Timón",
+            "Pumba",
+            "Dumbo",
+            "Bambi",
+            "Alicia",
+            "Sombrerero loco",
+            "Conejo blanco",
+            "Reina roja",
+            "Reina blanca",
+            "Peter Pan",
+            "Campanita",
+            "Wendy",
+            "Garfio",
+            "Lilo",
+            "Stitch",
+            "Maléfica",
+            "Cruella de Vil"
+        ];
+
+
+        /* =========================
+           PELÍCULAS INFANTILES
+        ========================= */
+
+        let infantiles = [
+            "Frozen",
+            "Moana",
+            "Enredados",
+            "Encanto",
+            "La princesa y el sapo",
+            "Lilo y Stitch",
+            "Hércules",
+            "Mulan",
+            "Aladdin",
+            "El extraño mundo de Jack",
+            "El Rey León",
+            "La Bella y la Bestia",
+            "Tarzán",
+            "Peter Pan",
+            "Alicia en el país de las maravillas",
+            "Pinocho",
+            "Dumbo",
+            "Bambi",
+            "Blancanieves",
+            "Coraline",
+            "El cadáver de la novia",
+            "Cenicienta",
+            "Toy Story",
+            "Buscando a Nemo",
+            "Los Increíbles",
+            "Cars",
+            "Ratatouille",
+            "Wall-E",
+            "Up: Una aventura de altura",
+            "Intensamente",
+            "Coco",
+            "Luca",
+            "Red",
+            "El Expreso Polar",
+            "Elementos",
+            "Monsters, Inc.",
+            "Bichos",
+            "Valiente",
+            "Soul",
+            "Shrek",
+            "Madagascar",
+            "Kung Fu Panda",
+            "Cómo entrenar a tu dragón",
+            "El gato con botas",
+            "Megamente",
+            "Bee Movie",
+            "El espanta tiburones",
+            "Vecinos invasores",
+            "Los Croods",
+            "Turbo",
+            "El camino hacia El Dorado",
+            "Spirit",
+            "Mi villano favorito",
+            "Minions",
+            "Sing: Ven y canta",
+            "La vida secreta de tus mascotas",
+            "El Lorax"
+        ];
+
+
+        /* =========================
+           PELÍCULAS
+        ========================= */
+
+        let peliculas = [
+            "Pokémon: Detective Pikachu",
+            "Space Jam",
+            "Jumanji",
+            "Harry Potter",
+            "Percy Jackson y el ladrón del rayo",
+            "Las crónicas de Narnia",
+            "Charlie y la fábrica de chocolate",
+            "Matilda",
+            "Alvin y las ardillas",
+            "Scooby-Doo",
+            "Una noche en el museo",
+            "El diario de la princesa",
+            "Un viernes de locos",
+            "Juego de gemelas",
+            "Mi pobre angelito",
+            "El Grinch",
+            "El mago de Oz",
+            "Una niñera a prueba de balas",
+            "Mini espías",
+            "Las aventuras de Sharkboy y Lavagirl",
+            "Herbie: A toda marcha",
+            "Dr. Dolittle",
+            "Una pareja explosiva",
+            "Scary Movie",
+            "Pixeles",
+            "¿Y dónde están las rubias?",
+            "Son como niños",
+            "Ted",
+            "¿Qué pasó ayer?",
+            "Una esposa de mentira",
+            "Chicas pesadas",
+            "Si tuviera 30",
+            "Más barato por docena",
+            "Agente 86",
+            "Johnny English",
+            "La máscara",
+            "Todopoderoso",
+            "Tonto y retonto",
+            "La propuesta",
+            "Chiquito pero peligroso",
+            "Mi abuela es un peligro",
+            "Piratas del Caribe",
+            "Rápidos y furiosos",
+            "Terremoto: La falla de San Andrés",
+            "John Wick",
+            "Búsqueda implacable",
+            "Titanic",
+            "Michael"
+        ];
+
+
+        /* =========================
+           VARIABLES DEL JUEGO
+        ========================= */
+
+        let categoriaActual = [];
+        let nombreCategoriaActual = "";
+
+        let palabrasDisponibles = [];
+
+        let puntaje = 0;
+        let tiempo = 60;
+        let temporizador;
+
+
+        /* =========================
+           MOSTRAR CATEGORÍAS
+        ========================= */
+
+        function mostrarCategorias() {
+
+            document.getElementById("inicio").style.display = "none";
+
+            document.getElementById("categorias").style.display = "flex";
+        }
+
+
+        /* =========================
+           ELEGIR CATEGORÍA
+        ========================= */
+
+        function elegirCategoria(nombre) {
+
+            if (nombre === "cartoon") {
+                categoriaActual = cartoon;
+                nombreCategoriaActual = "CARTOON NETWORK";
+            }
+
+            if (nombre === "pixar") {
+                categoriaActual = pixar;
+                nombreCategoriaActual = "PIXAR";
+            }
+
+            if (nombre === "simpson") {
+                categoriaActual = simpson;
+                nombreCategoriaActual = "LOS SIMPSON";
+            }
+
+            if (nombre === "marvel") {
+                categoriaActual = marvel;
+                nombreCategoriaActual = "MARVEL";
+            }
+
+            if (nombre === "dreamworks") {
+                categoriaActual = dreamworks;
+                nombreCategoriaActual = "DREAMWORKS";
+            }
+
+            if (nombre === "disney") {
+                categoriaActual = disney;
+                nombreCategoriaActual = "DISNEY";
+            }
+
+            if (nombre === "infantiles") {
+                categoriaActual = infantiles;
+                nombreCategoriaActual = "PELÍCULAS INFANTILES";
+            }
+
+            if (nombre === "peliculas") {
+                categoriaActual = peliculas;
+                nombreCategoriaActual = "PELÍCULAS";
+            }
+
+            comenzarJuego();
+        }
+
+
+        /* =========================
+           COMENZAR JUEGO
+        ========================= */
+
+        function comenzarJuego() {
+
+            puntaje = 0;
+            tiempo = 60;
+
+            palabrasDisponibles = [...categoriaActual];
+
+            document.getElementById("categorias").style.display = "none";
+
+            document.getElementById("fin").style.display = "none";
+
+            document.getElementById("juego").style.display = "flex";
+
+            document.getElementById("nombreCategoria").textContent =
+                nombreCategoriaActual;
+
+            mostrarPalabra();
+
+            actualizarPantalla();
+
+            clearInterval(temporizador);
+
+            temporizador = setInterval(contarTiempo, 1000);
+        }
+
+
+        /* =========================
+           PALABRA ALEATORIA
+        ========================= */
+
+        function mostrarPalabra() {
+
+            if (palabrasDisponibles.length === 0) {
+
+                palabrasDisponibles = [...categoriaActual];
+            }
+
+            let indice =
+                Math.floor(Math.random() * palabrasDisponibles.length);
+
+            let palabra =
+                palabrasDisponibles.splice(indice, 1)[0];
+
+            document.getElementById("palabra").textContent = palabra;
+        }
+
+
+        /* =========================
+           TIEMPO
+        ========================= */
+
+        function contarTiempo() {
+
+            tiempo--;
+
+            actualizarPantalla();
+
+            if (tiempo <= 0) {
+
+                terminarJuego();
+            }
+        }
+
+
+        /* =========================
+           ACTUALIZAR PANTALLA
+        ========================= */
+
+        function actualizarPantalla() {
+
+            document.getElementById("tiempo").textContent =
+                "⏱️ " + tiempo;
+
+            document.getElementById("puntaje").textContent =
+                "Puntos: " + puntaje;
+        }
+
+
+        /* =========================
+           ACERTAR
+        ========================= */
+
+        function acertar() {
+
+            puntaje++;
+
+            mostrarPalabra();
+
+            actualizarPantalla();
+        }
+
+
+        /* =========================
+           PASAR
+        ========================= */
+
+        function pasar() {
+
+            mostrarPalabra();
+        }
+
+
+        /* =========================
+           TERMINAR
+        ========================= */
+
+        function terminarJuego() {
+
+            clearInterval(temporizador);
+
+            document.getElementById("juego").style.display = "none";
+
+            document.getElementById("fin").style.display = "flex";
+
+            document.getElementById("puntajeFinal").textContent =
+                "Conseguiste " + puntaje + " puntos.";
+        }
+
+
+        /* =========================
+           VOLVER AL MENÚ
+        ========================= */
+
+        function volverAEmpezar() {
+
+            clearInterval(temporizador);
+
+            document.getElementById("fin").style.display = "none";
+
+            document.getElementById("inicio").style.display = "flex";
+        }
+
+    </script>
+
+</body>
+</html>
